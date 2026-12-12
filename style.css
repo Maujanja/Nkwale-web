@@ -228,21 +228,16 @@ footer strong{color:var(--navy)}
 .scard .price.negotiate{font-size:1rem}
 .scard .btn-book{background:#fff;color:var(--ink);padding:10px 14px;font-size:.85rem;box-shadow:0 8px 18px rgba(0,0,0,.22)}
 .scard .btn-book svg{fill:#25D366;width:16px;height:16px}
-.pill{width:104px;aspect-ratio:2/3;border-radius:999px;overflow:hidden;background:#fff;
+.pill{width:112px;aspect-ratio:2/3;border-radius:999px;overflow:hidden;background:#fff;
   box-shadow:0 14px 28px rgba(0,0,0,.28);opacity:0;transform:translateX(calc(var(--dir,1) * 90px)) scale(.85);
   transition:transform 1.2s var(--slide) calc(.35s + var(--k,0) * .12s),opacity .8s ease calc(.35s + var(--k,0) * .12s)}
 .scard.in .pill{opacity:1;transform:none}
 .pill-track{display:flex;height:100%;transition:transform 1.4s var(--slide)}
 .pill-track figure{flex:0 0 100%;height:100%;margin:0}
 .pill-track svg,.pill-track img{display:block;width:100%;height:100%;object-fit:cover}
-.wipe{transform-box:fill-box;animation:wipe 3.4s ease-in-out infinite}
-@keyframes wipe{0%{transform:translateX(0) skewX(-20deg)}55%,100%{transform:translateX(var(--tx,150px)) skewX(-20deg)}}
-.cloud{animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translateX(36px)}}
-.sun{transform-box:fill-box;transform-origin:center;animation:sunpulse 4s ease-in-out infinite}
-@keyframes sunpulse{50%{transform:scale(1.12)}}
-.bub{fill:rgba(255,255,255,.55);stroke:#fff;stroke-width:1.5;animation:bubup 3s ease-in infinite}
-@keyframes bubup{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.pill{background:linear-gradient(180deg,#f3faff,#d9ecfa)}
+.pill-track img{object-fit:contain;padding:8px;filter:drop-shadow(0 6px 8px rgba(8,30,60,.25));animation:imgfloat 5s ease-in-out infinite}
+@keyframes imgfloat{50%{transform:translateY(-6px)}}
 @media(max-width:480px){.stars-input button{font-size:1.8rem}
 .logo-wrap{transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){
