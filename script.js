@@ -82,11 +82,12 @@ addEventListener("scroll", () => {
 // Rising bubbles
 if (!reduce) {
   const box = document.getElementById("bubbles");
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement("span"), s = 12 + Math.random() * 34;
+  const count = window.innerWidth < 600 ? 30 : 55;
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement("span"), s = 8 + Math.random() * 52;
     b.className = "bubble";
     b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;` +
-      `--dx:${(Math.random() - .5) * 120}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 14}s`;
+      `--dx:${(Math.random() - .5) * 160}px;animation-duration:${7 + Math.random() * 11}s;animation-delay:${-Math.random() * 18}s`;
     box.appendChild(b);
   }
 }

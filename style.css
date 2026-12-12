@@ -22,8 +22,8 @@ h1,h2,h3,.price{font-family:'Outfit',sans-serif}
 /* rising bubbles */
 .bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .bubble{position:absolute;bottom:-60px;border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(53,208,232,.18) 60%,rgba(30,144,255,.12));
-  border:1px solid rgba(255,255,255,.7);animation:rise linear infinite}
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(53,208,232,.28) 60%,rgba(30,144,255,.22));
+  border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 0 8px rgba(255,255,255,.6),0 0 10px rgba(53,208,232,.25);animation:rise linear infinite}
 @keyframes rise{
   0%{transform:translate(0,0) scale(.8);opacity:0}
   10%{opacity:.9}
