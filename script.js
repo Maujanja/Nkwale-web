@@ -25,15 +25,16 @@ function book(huduma, bei) {
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ===== Showcase: huduma zinazobadilika (muundo wa prototype) =====
-// Kutumia picha halisi: weka picha kwenye folda "images" kisha andika njia yake kwenye img, mfano img: "images/nyumba4.jpg"
+// ===== Kadi za huduma: rangi na picha zinaingia kwa prototype unapo-scroll =====
+// Kutumia picha halisi: weka picha kwenye folda "images" kisha andika njia zake kwenye imgs,
+// mfano imgs: ["images/nyumba4.jpg", "images/dirisha.jpg"] (picha zitabadilika zenyewe kwenye kadi)
 const SERVICES = [
-  { t: "Mlango wa Kioo", sub: "Square Mita 0 hadi 4", d: "Usafi wa kioo cha mlango mdogo, hadi Square Mita 4.", p: 20000, c: "#4a5bc4", bg: "#c9cdf3", huduma: "Mlango Square Mita 0-4", bei: "Tsh 20,000", img: "", art: i => doorArt(i, false) },
-  { t: "Mlango wa Kioo", sub: "Square Mita 4 hadi 8", d: "Usafi wa milango mikubwa ya kioo, hadi Square Mita 8.", p: 40000, c: "#d93a4d", bg: "#f6b8b0", huduma: "Mlango Square Mita 4-8", bei: "Tsh 40,000", img: "", art: i => doorArt(i, true) },
-  { t: "Nyumba ya Vyumba 4", sub: "Usafi wa Madirisha", d: "Madirisha ya nyumba ya vyumba 4 yanasafishwa kwa pamoja.", p: 350000, c: "#8f5546", bg: "#e2c3b6", huduma: "Nyumba ya Vyumba 4", bei: "Tsh 350,000", img: "", art: i => houseArt(i, 4) },
-  { t: "Nyumba ya Vyumba 3", sub: "Usafi wa Madirisha", d: "Madirisha ya nyumba ya vyumba 3 yanasafishwa kwa pamoja.", p: 250000, c: "#0e8a8f", bg: "#b5e3e3", huduma: "Nyumba ya Vyumba 3", bei: "Tsh 250,000", img: "", art: i => houseArt(i, 3) },
-  { t: "Nyumba ya Vyumba 2", sub: "Usafi wa Madirisha", d: "Madirisha ya nyumba ya vyumba 2 yanasafishwa kwa pamoja.", p: 150000, c: "#7b4fc4", bg: "#d6c6f0", huduma: "Nyumba ya Vyumba 2", bei: "Tsh 150,000", img: "", art: i => houseArt(i, 2) },
-  { t: "Usafi wa Balcony", sub: "Huduma Maalum", d: "Tunakubaliana bei kulingana na ukubwa wa balcony yako.", p: 0, alt: "Bei kwa Mazungumzo", c: "#bf5a14", bg: "#f4d2b0", balcony: true, img: "", art: i => balconyArt(i) }
+  { g: 0, t: "Mlango wa Kioo", sub: "Square Mita 0 hadi 4", p: 20000, c: "#4a5bc4", bg: "#d6daf6", huduma: "Mlango Square Mita 0-4", bei: "Tsh 20,000", imgs: [], arts: [i => doorArt(i, false), i => closeupArt(i, "#4a5bc4")] },
+  { g: 0, t: "Mlango wa Kioo", sub: "Square Mita 4 hadi 8", p: 40000, c: "#d93a4d", bg: "#f8c9c4", huduma: "Mlango Square Mita 4-8", bei: "Tsh 40,000", imgs: [], arts: [i => doorArt(i, true), i => closeupArt(i, "#d93a4d")] },
+  { g: 1, t: "Nyumba ya Vyumba 4", sub: "Usafi wa Madirisha", p: 350000, c: "#8f5546", bg: "#e8d0c6", huduma: "Nyumba ya Vyumba 4", bei: "Tsh 350,000", imgs: [], arts: [i => houseArt(i, 4), i => closeupArt(i, "#8f5546")] },
+  { g: 1, t: "Nyumba ya Vyumba 3", sub: "Usafi wa Madirisha", p: 250000, c: "#0e8a8f", bg: "#c4e8e8", huduma: "Nyumba ya Vyumba 3", bei: "Tsh 250,000", imgs: [], arts: [i => houseArt(i, 3), i => closeupArt(i, "#0e8a8f")] },
+  { g: 1, t: "Nyumba ya Vyumba 2", sub: "Usafi wa Madirisha", p: 150000, c: "#7b4fc4", bg: "#ddd0f3", huduma: "Nyumba ya Vyumba 2", bei: "Tsh 150,000", imgs: [], arts: [i => houseArt(i, 2), i => closeupArt(i, "#7b4fc4")] },
+  { g: 2, t: "Usafi wa Balcony", sub: "Huduma Maalum", p: 0, alt: "Bei kwa Mazungumzo", c: "#bf5a14", bg: "#f6dcc0", balcony: true, imgs: [], arts: [i => balconyArt(i), i => closeupArt(i, "#bf5a14")] }
 ];
 
 // --- Michoro (SVG) ---
@@ -68,61 +69,66 @@ function balconyArt(i) {
     `<rect x="46" y="342" width="30" height="34" rx="3" fill="#c0714a"/><circle cx="61" cy="334" r="19" fill="#4caf6a"/>` +
     `<rect x="226" y="342" width="30" height="34" rx="3" fill="#c0714a"/><circle cx="241" cy="334" r="19" fill="#3f9d5d"/>` + star(30, 60, 1, 0) + star(270, 300, .7, 1);
 }
+// Picha ya karibu ya dirisha lenye mapovu
+function closeupArt(i, frame) {
+  let b = "";
+  [[70, 330, 9], [120, 360, 6], [190, 340, 11], [230, 370, 7], [95, 300, 5]].forEach(([x, y, r], k) =>
+    b += `<circle class="bub" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${k * .7}s"/>`);
+  return defs(i) + `<rect width="300" height="450" fill="url(#sk${i})"/><rect x="26" y="50" width="248" height="350" rx="16" fill="#fff" stroke="${frame}" stroke-width="6"/>` +
+    glass(i, 38, 62, 224, 326, 0, true) + b + star(70, 110, 1, 0) + star(236, 160, .8, 1) + star(200, 330, .6, .5);
+}
 
-(function initShowcase() {
-  const stage = document.getElementById("stage");
-  if (!stage) return;
-  const panels = document.getElementById("panels"), copies = document.getElementById("copies"),
-        track = document.getElementById("pillTrack"), dots = document.getElementById("dots");
+(function initCards() {
+  if (!document.querySelector("[data-cards]")) return;
   const chat = '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v14l4-4h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/></svg>';
+  const cards = [];
 
   SERVICES.forEach((s, i) => {
-    panels.insertAdjacentHTML("beforeend", `<div class="panel" style="--c:${s.c}"></div>`);
-    track.insertAdjacentHTML("beforeend", `<figure>` + (s.img
-      ? `<img src="${s.img}" alt="${s.t} — ${s.sub}" loading="lazy">`
-      : `<svg viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.t} — ${s.sub}">${s.art(i)}</svg>`) + `</figure>`);
+    const host = document.querySelector(`[data-cards="${s.g}"]`);
+    const figs = (s.imgs.length
+      ? s.imgs.map(src => `<img src="${src}" alt="${s.t} — ${s.sub}" loading="lazy">`)
+      : s.arts.map((a, k) => `<svg viewBox="0 0 300 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${s.t} — ${s.sub}">${a(i * 10 + k)}</svg>`)
+    ).map(x => `<figure>${x}</figure>`).join("");
     const price = s.p ? `Tsh <span data-count="${s.p}">${s.p.toLocaleString("en-US")}</span>/=` : s.alt;
-    copies.insertAdjacentHTML("beforeend",
-      `<div class="copy" inert><span class="chip">${s.sub}</span><h3>${s.t}</h3><p>${s.d}</p>` +
-      `<div class="price${s.p ? "" : " negotiate"}">${price}</div>` +
-      `<button class="btn-book" ${s.balcony ? 'data-balcony="1"' : `data-huduma="${s.huduma}" data-bei="${s.bei}"`}>${chat}Fanya Booking</button></div>`);
-    dots.insertAdjacentHTML("beforeend", `<button type="button" aria-label="Huduma ${i + 1}: ${s.t}, ${s.sub}"></button>`);
+    host.insertAdjacentHTML("beforeend",
+      `<article class="scard" style="--c:${s.c};--p:${s.bg};--k:${host.children.length}"><div class="fill"></div><div class="sbody">` +
+      `<div class="txt"><span class="chip">${s.sub}</span><h3>${s.t}</h3><div class="price${s.p ? "" : " negotiate"}">${price}</div>` +
+      `<button class="btn-book" ${s.balcony ? 'data-balcony="1"' : `data-huduma="${s.huduma}" data-bei="${s.bei}"`}>${chat}Fanya Booking</button></div>` +
+      `<div class="pill"><div class="pill-track">${figs}</div></div></div></article>`);
+    cards.push(host.lastElementChild);
   });
 
-  let idx = -1, timer;
-  function go(n) {
-    n = (n + SERVICES.length) % SERVICES.length;
-    if (n === idx) return;
-    idx = n;
-    panels.style.transform = track.style.transform = `translateX(${-n * 100}%)`;
-    [...copies.children].forEach((c, j) => { c.classList.toggle("on", j === n); c.inert = j !== n; });
-    [...dots.children].forEach((d, j) => { d.classList.toggle("on", j === n); d.setAttribute("aria-current", j === n ? "true" : "false"); });
-    stage.style.setProperty("--stage", SERVICES[n].bg);
-    const num = copies.children[n].querySelector("[data-count]");
-    if (num) countUp(num);
-  }
-  const stop = () => clearInterval(timer);
-  const play = () => { stop(); if (!reduce) timer = setInterval(() => go(idx + 1), 7000); };
+  // Rangi na picha zinaingia kila kadi inapoonekana (scroll juu au chini)
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const c = en.target;
+    if (en.isIntersecting && en.intersectionRatio >= 0.35) {
+      if (c.classList.contains("in")) return;
+      const half = (en.rootBounds ? en.rootBounds.height : innerHeight) / 2;
+      const fromBelow = en.boundingClientRect.top > half; // user ana-scroll chini
+      c.classList.add("noanim");
+      c.style.setProperty("--dir", fromBelow ? 1 : -1);
+      void c.offsetWidth;
+      c.classList.remove("noanim");
+      c.classList.add("in");
+      const num = c.querySelector("[data-count]");
+      if (num) countUp(num);
+    } else if (en.intersectionRatio === 0) {
+      c.classList.remove("in");
+    }
+  }), { threshold: [0, 0.35] });
+  cards.forEach(c => io.observe(c));
 
-  [...dots.children].forEach((d, j) => d.addEventListener("click", () => { go(j); play(); }));
-  stage.addEventListener("mouseenter", stop);
-  stage.addEventListener("mouseleave", play);
-  stage.addEventListener("focusin", stop);
-  stage.addEventListener("focusout", play);
-  stage.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); go(idx + 1); }
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(idx - 1); }
+  // Picha ndani ya kidonge zinabadilika zenyewe
+  cards.forEach((c, i) => {
+    const tr = c.querySelector(".pill-track"), n = tr.children.length;
+    if (n < 2) return;
+    let j = 0;
+    setInterval(() => {
+      if (reduce || !c.classList.contains("in")) return;
+      j = (j + 1) % n;
+      tr.style.transform = `translateX(${-j * 100}%)`;
+    }, 4200 + i * 350);
   });
-  let x0 = 0;
-  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
-  stage.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1));
-    play();
-  }, { passive: true });
-
-  go(0);
-  new IntersectionObserver(en => en[0].isIntersecting ? play() : stop(), { threshold: 0.25 }).observe(stage);
 })();
 
 
