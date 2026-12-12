@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NKWALE COMPANY LTD - Booking ya Usafi wa Vioo</title>
+<title>NKWALE WINDOWS WASH - Booking ya Usafi wa Vioo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,11 +18,11 @@
   <header class="hero">
     <div class="logo-wrap">
       <span class="ring"></span>
-      <img src="https://static.iimg.live/uploads/excellent-moment-6249.png" alt="NKWALE COMPANY LTD Logo">
+      <img src="https://static.iimg.live/uploads/excellent-moment-6249.png" alt="NKWALE WINDOWS WASH Logo">
       <svg class="spark s1" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
       <svg class="spark s2" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
     </div>
-    <h1>NKWALE COMPANY LTD</h1>
+    <h1>NKWALE WINDOWS WASH</h1>
     <p>Usafi wa Vioo vya Milango na Madirisha — Majumbani &amp; Maofisini</p>
     <span class="shine"></span>
   </header>
@@ -98,14 +98,56 @@
 
   </div>
 
+  <h2 class="section-title reveal"><span>Huduma Maalum</span></h2>
+  <div class="cards">
+    <div class="card special reveal">
+      <svg class="icon balcony" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="8" y="14" width="48" height="30" rx="2" class="glass"/>
+        <path class="gleam" d="M20 14l-8 30h8l8-30z"/>
+        <path class="rail" d="M6 44h52M6 56h52M12 44v12M24 44v12M36 44v12M48 44v12"/>
+        <path class="twinkle t1" d="M52 6l1.2 3.3L56.5 10.5l-3.3 1.2L52 15l-1.2-3.3L47.5 10.5l3.3-1.2z"/>
+      </svg>
+      <h3>Usafi wa Balcony</h3>
+      <div class="price negotiate">Bei kwa Mazungumzo</div>
+      <button class="btn-book" data-balcony="1"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v14l4-4h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/></svg>Fanya Booking</button>
+    </div>
+  </div>
+
+  <h2 class="section-title reveal"><span>Acha Feedback Yako</span></h2>
+  <div class="feedback-box reveal">
+    <label for="fbName">Jina Lako</label>
+    <input type="text" id="fbName" placeholder="Mfano: Asha Juma" autocomplete="name">
+
+    <label id="starsLabel">Kiwango cha Huduma (Nyota)</label>
+    <div class="stars-input" id="starsInput" role="radiogroup" aria-labelledby="starsLabel">
+      <button type="button" data-value="1" aria-label="Nyota 1">&#9733;</button>
+      <button type="button" data-value="2" aria-label="Nyota 2">&#9733;</button>
+      <button type="button" data-value="3" aria-label="Nyota 3">&#9733;</button>
+      <button type="button" data-value="4" aria-label="Nyota 4">&#9733;</button>
+      <button type="button" data-value="5" aria-label="Nyota 5">&#9733;</button>
+    </div>
+
+    <label for="fbMessage">Ujumbe Wako</label>
+    <textarea id="fbMessage" placeholder="Eleza uzoefu wako na huduma yetu..."></textarea>
+
+    <button type="button" class="btn-submit" id="fbSubmit">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Tuma Feedback
+    </button>
+  </div>
+
+  <h2 class="section-title reveal"><span>Feedback za Wateja Wetu</span></h2>
+  <div class="feedback-list" id="feedbackList"></div>
+
   <footer class="reveal">
-    &copy; 2025 <strong>NKWALE COMPANY LTD</strong> — Huduma ya Kitaalamu ya Usafi wa Vioo.
+    &copy; 2025 <strong>NKWALE WINDOWS WASH</strong> — Huduma ya Kitaalamu ya Usafi wa Vioo.
   </footer>
 </div>
 
 <button class="wa-float" id="waFloat" aria-label="Wasiliana nasi WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v14l4-4h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM8 11a1.3 1.3 0 1 1 0-.01zm4 0a1.3 1.3 0 1 1 0-.01zm4 0a1.3 1.3 0 1 1 0-.01z"/></svg>
 </button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="script.js"></script>
 </body>
