@@ -175,17 +175,18 @@ footer strong{color:var(--navy)}
 .btn-submit.sent svg{animation:fly 1s ease-in}
 @keyframes fly{40%{transform:translate(40px,-30px) scale(.6);opacity:0}41%{transform:translate(-40px,30px);opacity:0}100%{transform:none;opacity:1}}
 
-.fb-grid{display:grid;grid-template-columns:1fr 190px;gap:26px;align-items:center}
-.fb-char{margin:0;display:grid;place-items:center;position:relative}
-.fb-char::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
-  background:radial-gradient(circle,rgba(53,208,232,.28),rgba(30,144,255,.10) 65%,transparent 70%);
-  animation:glowpulse 3.6s ease-in-out infinite}
-@keyframes glowpulse{50%{transform:scale(1.12);opacity:.7}}
-.fb-char img{position:relative;width:190px;height:190px;object-fit:contain;animation:charfloat 4.5s ease-in-out infinite}
-@keyframes charfloat{50%{transform:translateY(-8px)}}
+.fb-grid{display:grid;grid-template-columns:1fr 250px;gap:26px;align-items:center}
+.fb-char{margin:0;position:relative;display:grid;place-items:center;padding:16px 10px 12px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,#c9defc,#a9c6f4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 14px 30px rgba(30,70,150,.22)}
+.fb-char::before,.fb-char::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.fb-char::before{width:150px;height:150px;left:-50px;bottom:-60px;background:rgba(255,255,255,.28)}
+.fb-char::after{width:90px;height:90px;right:-24px;top:-28px;background:rgba(255,255,255,.22)}
+.fb-char img{position:relative;z-index:1;width:100%;height:auto;max-width:230px;filter:saturate(1.25) contrast(1.08) drop-shadow(0 6px 8px rgba(20,40,100,.28));
+  animation:charfloat 4.5s ease-in-out infinite}
+@keyframes charfloat{50%{transform:translateY(-6px)}}
 .fb-char.hop img{animation:charhop .7s var(--ease),charfloat 4.5s ease-in-out .7s infinite}
-@keyframes charhop{30%{transform:translateY(-22px) scale(1.06) rotate(-4deg)}60%{transform:translateY(0) scale(.97)}100%{transform:none}}
-@media(max-width:640px){.fb-grid{grid-template-columns:1fr}.fb-char{order:-1}.fb-char img{width:150px;height:150px}.fb-char::before{width:140px;height:140px}}
+@keyframes charhop{30%{transform:translateY(-20px) scale(1.06) rotate(-4deg)}60%{transform:translateY(0) scale(.97)}100%{transform:none}}
+@media(max-width:640px){.fb-grid{grid-template-columns:1fr}.fb-char{order:-1}.fb-char img{max-width:210px}}
 
 /* feedback list */
 .feedback-list{margin-top:6px;display:grid;gap:14px}
