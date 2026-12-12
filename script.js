@@ -164,6 +164,13 @@ function toast(msg, type) {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
 }
 
+// ===== Mhusika wa rating =====
+const charEl = document.querySelector(".fb-char");
+function hop() {
+  if (!charEl) return;
+  charEl.classList.remove("hop"); void charEl.offsetWidth; charEl.classList.add("hop");
+}
+
 // ===== Stars =====
 let selectedStars = 0;
 const stars = document.querySelectorAll("#starsInput button");
@@ -172,6 +179,7 @@ stars.forEach(s => {
   s.addEventListener("click", () => {
     selectedStars = +s.dataset.value;
     paintStars(selectedStars);
+    hop();
     stars.forEach(x => x.classList.remove("pop"));
     void s.offsetWidth;
     stars.forEach(x => { if (+x.dataset.value <= selectedStars) x.classList.add("pop"); });
@@ -221,5 +229,6 @@ document.getElementById("fbSubmit").addEventListener("click", e => {
   setTimeout(() => e.currentTarget.classList.remove("sent"), 1200);
   render(true);
   toast("Asante kwa feedback yako!", "ok");
+  hop();
 });
 render(false);

@@ -145,7 +145,7 @@ footer strong{color:var(--navy)}
 .feedback-box{background:var(--card);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);
   border-radius:18px;padding:26px;box-shadow:0 6px 22px rgba(8,48,74,.08)}
 .feedback-box label{display:block;font-weight:600;color:var(--navy);margin:14px 0 6px;font-size:.95rem}
-.feedback-box label:first-child{margin-top:0}
+.fb-form label:first-child{margin-top:0}
 .feedback-box input,.feedback-box textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #d5e1ec;
   font:inherit;background:#f9fbfd;transition:border-color .3s,box-shadow .3s,background .3s}
 .feedback-box input:focus,.feedback-box textarea:focus{outline:none;border-color:var(--blue);background:#fff;
@@ -174,6 +174,18 @@ footer strong{color:var(--navy)}
 .btn-submit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn-submit.sent svg{animation:fly 1s ease-in}
 @keyframes fly{40%{transform:translate(40px,-30px) scale(.6);opacity:0}41%{transform:translate(-40px,30px);opacity:0}100%{transform:none;opacity:1}}
+
+.fb-grid{display:grid;grid-template-columns:1fr 190px;gap:26px;align-items:center}
+.fb-char{margin:0;display:grid;place-items:center;position:relative}
+.fb-char::before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(53,208,232,.28),rgba(30,144,255,.10) 65%,transparent 70%);
+  animation:glowpulse 3.6s ease-in-out infinite}
+@keyframes glowpulse{50%{transform:scale(1.12);opacity:.7}}
+.fb-char img{position:relative;width:190px;height:190px;object-fit:contain;animation:charfloat 4.5s ease-in-out infinite}
+@keyframes charfloat{50%{transform:translateY(-8px)}}
+.fb-char.hop img{animation:charhop .7s var(--ease),charfloat 4.5s ease-in-out .7s infinite}
+@keyframes charhop{30%{transform:translateY(-22px) scale(1.06) rotate(-4deg)}60%{transform:translateY(0) scale(.97)}100%{transform:none}}
+@media(max-width:640px){.fb-grid{grid-template-columns:1fr}.fb-char{order:-1}.fb-char img{width:150px;height:150px}.fb-char::before{width:140px;height:140px}}
 
 /* feedback list */
 .feedback-list{margin-top:6px;display:grid;gap:14px}
