@@ -11,6 +11,16 @@ function bookBalcony() {
   window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(ujumbe), "_blank");
 }
 
+function bookNego(huduma) {
+  const ujumbe =
+    "Habari NKWALE WINDOWS WASH,\n\n" +
+    "Ningependa kufanya booking ya *" + huduma + "*.\n" +
+    "--------------------------------\n" +
+    "Tafadhali tuweze kufanya maelewano ya bei kulingana na ukubwa wa jengo na idadi ya madirisha.\n" +
+    "--------------------------------\n\nAsante.";
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(ujumbe), "_blank");
+}
+
 function book(huduma, bei) {
   const ujumbe =
     "Habari NKWALE WINDOWS WASH,\n\n" +
@@ -33,6 +43,7 @@ const SERVICES = [
   { g: 1, t: "Nyumba ya Vyumba 4", sub: "Usafi wa Madirisha", p: 350000, c: "#8f5546", bg: "#e8d0c6", huduma: "Nyumba ya Vyumba 4", bei: "Tsh 350,000", imgs: ["pic-nyumba-nyeupe.webp", "pic-nyumba-ukumbi.webp"] },
   { g: 1, t: "Nyumba ya Vyumba 3", sub: "Usafi wa Madirisha", p: 250000, c: "#0e8a8f", bg: "#c4e8e8", huduma: "Nyumba ya Vyumba 3", bei: "Tsh 250,000", imgs: ["pic-nyumba-njano.webp", "pic-nyumba-nyeupe.webp"] },
   { g: 1, t: "Nyumba ya Vyumba 2", sub: "Usafi wa Madirisha", p: 150000, c: "#7b4fc4", bg: "#ddd0f3", huduma: "Nyumba ya Vyumba 2", bei: "Tsh 150,000", imgs: ["pic-nyumba-mbao.webp", "pic-nyumba-njano.webp"] },
+  { g: 1, t: "Usafi wa Ghorofa", sub: "Usafi wa Madirisha", p: 0, alt: "Bei kwa Maelewano", c: "#2f7d4f", bg: "#cfe8d6", nego: true, huduma: "Usafi wa Ghorofa", imgs: ["pic-ghorofa-nyeupe.webp", "pic-ghorofa-mbao.webp"] },
   { g: 2, t: "Usafi wa Balcony", sub: "Huduma Maalum", p: 0, alt: "Bei kwa Mazungumzo", c: "#bf5a14", bg: "#f6dcc0", balcony: true, imgs: ["pic-jengo-vioo.webp", "pic-mlango-mbao.webp"] }
 ];
 
@@ -48,7 +59,7 @@ const SERVICES = [
     host.insertAdjacentHTML("beforeend",
       `<article class="scard" style="--c:${s.c};--p:${s.bg};--k:${host.children.length}"><div class="fill"></div><div class="sbody">` +
       `<div class="txt"><span class="chip">${s.sub}</span><h3>${s.t}</h3><div class="price${s.p ? "" : " negotiate"}">${price}</div>` +
-      `<button class="btn-book" ${s.balcony ? 'data-balcony="1"' : `data-huduma="${s.huduma}" data-bei="${s.bei}"`}>${chat}Fanya Booking</button></div>` +
+      `<button class="btn-book" ${s.balcony ? 'data-balcony="1"' : s.nego ? `data-nego="1" data-huduma="${s.huduma}"` : `data-huduma="${s.huduma}" data-bei="${s.bei}"`}>${chat}Fanya Booking</button></div>` +
       `<div class="pill"><div class="pill-track">${figs}</div></div></div></article>`);
     cards.push(host.lastElementChild);
   });
@@ -97,6 +108,7 @@ document.querySelectorAll(".btn-book").forEach(btn => {
     btn.appendChild(s);
     setTimeout(() => s.remove(), 600);
     if (btn.dataset.balcony) bookBalcony();
+    else if (btn.dataset.nego) bookNego(btn.dataset.huduma);
     else book(btn.dataset.huduma, btn.dataset.bei);
   });
 });
